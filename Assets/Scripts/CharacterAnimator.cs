@@ -12,12 +12,16 @@ public class CharacterAnimator : MonoBehaviour
     public Transform gunPivot;
     public Transform gunRightHand;
     public Transform gunLeftHand;
+    [SerializeField, Range(0f, 1f)] private float headWeight = 1f;
+    [SerializeField, Range(0f, 1f)] private float handWeight = 1f;
+
 
     [Range(0f, 1f)]
     public float lookAtMaxAngle = 0.5f;
     public RaycastLookAt cameraLookAt;
     public float lookAtSpeed = 10;
     Vector3 lookat;
+
     private void Start()
     {
         anim = GetComponent<Animator>();
@@ -56,5 +60,34 @@ public class CharacterAnimator : MonoBehaviour
             forwardLookAt = Quaternion.AngleAxis(angle > 0 ? -maxAngle : maxAngle, axis) * transform.forward;
             lookat = cameraLookAt.transform.position + forwardLookAt * distance;
         }
+    }
+
+    private void OnAnimatorIK(int layerIndex)
+    {
+        // Cabeza
+        if (gunPivot != null)
+        {
+            anim.SetLookAtWeight(headWeight, 0.2f, 1f, 1f, 0.5f);
+            anim.SetLookAtPosition(gunPivot.position);
+        }
+
+        // Manos
+        SetHandIK(AvatarIKGoal.RightHand, gunRightHand);
+        SetHandIK(AvatarIKGoal.LeftHand, gunLeftHand);
+    }
+
+    private void SetHandIK(AvatarIKGoal goal, Transform grip)
+    {
+        if (grip == null)
+        {
+            anim.SetIKPositionWeight(goal, 0f);
+            anim.SetIKRotationWeight(goal, 0f);
+            return;
+        }
+
+        anim.SetIKPositionWeight(goal, handWeight);
+        anim.SetIKRotationWeight(goal, handWeight);
+        anim.SetIKPosition(goal, grip.position);
+        anim.SetIKRotation(goal, grip.rotation);
     }
 }

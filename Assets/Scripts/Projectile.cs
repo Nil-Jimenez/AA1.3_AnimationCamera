@@ -13,6 +13,10 @@ public class Projectile : MonoBehaviour
     [HideInInspector]
     public Rigidbody rb;
 
+    public GameObject BulletDecal;
+    private Vector3 holePosition;
+    private Quaternion holeRotation;
+
     Vector3 lastPos;
     void Start()
     {
@@ -43,8 +47,13 @@ public class Projectile : MonoBehaviour
     {
         if (hit.rigidbody)
         {
-            hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
+            hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, hit.point);
         }
+
+        holePosition = hit.point + hit.normal * 0.01f;
+        holeRotation = Quaternion.LookRotation(hit.normal);
+
+        BulletDecal = Instantiate(BulletDecal, holePosition, holeRotation, hit.transform);
         Destroy(gameObject);
     }
 }
