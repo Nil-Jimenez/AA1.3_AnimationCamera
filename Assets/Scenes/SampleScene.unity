@@ -19987,8 +19987,8 @@ MonoBehaviour:
   player: {fileID: 1089316526}
   cam: {fileID: 963194228}
   pivotOffset: {x: 0, y: 1.5, z: 0}
-  sensibilidadX: 60
-  sensibilidadY: 60
+  sensibilidadX: 0.1
+  sensibilidadY: 0.1
   minPitch: -30
   maxPitch: 70
   dist: 3

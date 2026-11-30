@@ -40,8 +40,8 @@ public class CameraMovement : MonoBehaviour
         
         //lectura de input y calculo de rotacion
         Vector2 input = Mouse.current.delta.ReadValue();
-        xCam += input.x * sensibilidadX * Time.deltaTime;
-        yCam -= input.y * sensibilidadY * Time.deltaTime;
+        xCam += input.x * sensibilidadX;
+        yCam -= input.y * sensibilidadY;
         yCam = Mathf.Clamp(yCam, minPitch, maxPitch);
 
         transform.rotation = Quaternion.Euler(yCam, xCam, 0f);
