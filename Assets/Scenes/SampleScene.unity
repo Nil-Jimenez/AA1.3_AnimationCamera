@@ -16986,8 +16986,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3b238333b4b1284d9b1ca9e4480d314, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clipMax: 100
-  clipCurrent: 100
+  clipMax: 50
+  clipCurrent: 50
   automatic: 1
   fireRate: 0.1
   reloadTime: 2
@@ -16995,7 +16995,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   firePoint: {fileID: 545399007}
-  bullet: {fileID: 3810806582412894877, guid: 257a5f3f12dfce4478c4a8f4b960e1d2, type: 3}
+  bullet: {fileID: 1172257400476404957, guid: 257a5f3f12dfce4478c4a8f4b960e1d2, type: 3}
   positionRecover: 15
   rotationRecover: 20
   knockbackPosition: {x: 0.01, y: 0.1, z: -0.2}
@@ -17006,6 +17006,9 @@ MonoBehaviour:
   aimLayers:
     serializedVersion: 2
     m_Bits: 55
+  collectionCheck: 1
+  defaultCapacity: 30
+  maxSize: 50
 --- !u!54 &1780671018
 Rigidbody:
   m_ObjectHideFlags: 0

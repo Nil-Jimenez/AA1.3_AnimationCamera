@@ -1,7 +1,7 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(Rigidbody))]
 public class Projectile : MonoBehaviour
 {
     public float disappearTime = 5f;
@@ -10,34 +10,57 @@ public class Projectile : MonoBehaviour
     public LayerMask layers;
     public float collisionForceMultiplier = 2f;
     public float radius = .1f;
-    [HideInInspector]
-    public Rigidbody rb;
+    private Rigidbody rb;
 
     public GameObject BulletDecal;
-    private Vector3 holePosition;
-    private Quaternion holeRotation;
+
+    public IObjectPool<Projectile> Pool { get; set; }
 
     Vector3 lastPos;
-    void Start()
+    float despawnTime;
+
+    void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        rb.AddRelativeForce(new Vector3(Random.Range(forceMin.x, forceMax.x), Random.Range(forceMin.y, forceMax.y), Random.Range(forceMin.z, forceMax.z)));
-        Destroy(gameObject, disappearTime);
-        lastPos = transform.position;
-        transform.parent = null;
     }
 
-    private void FixedUpdate()
+    //se ejecuta una vez y se reultiliza la misma bala
+    public void Launch(Vector3 position, Quaternion rotation)
     {
-        Vector3 dir = transform.position - lastPos;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
 
+        transform.SetPositionAndRotation(position, rotation);
+        rb.position = position;
+        rb.rotation = rotation;
+
+        lastPos = position;
+        despawnTime = Time.time + disappearTime;
+
+        Vector3 localForce = new Vector3(
+            Random.Range(forceMin.x, forceMax.x),
+            Random.Range(forceMin.y, forceMax.y),
+            Random.Range(forceMin.z, forceMax.z));
+
+        rb.AddForce(rotation * localForce);
+    }
+
+    void FixedUpdate()
+    {
+        if (Time.time >= despawnTime)
+        {
+            ReleaseSelf();
+            return;
+        }
+
+        //detectar impacto con un spherecast que va desde la posicion anterior a la actual
+        Vector3 dir = transform.position - lastPos;
         Debug.DrawRay(lastPos, dir, Color.blue, disappearTime);
 
-        RaycastHit hit;
-
-        if (Physics.SphereCast(lastPos, radius, dir, out hit, dir.magnitude, layers))
+        if (Physics.SphereCast(lastPos, radius, dir, out RaycastHit hit, dir.magnitude, layers))
         {
             Hitted(hit);
+            return; 
         }
 
         lastPos = transform.position;
@@ -46,14 +69,21 @@ public class Projectile : MonoBehaviour
     void Hitted(RaycastHit hit)
     {
         if (hit.rigidbody)
-        {
             hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, hit.point);
-        }
 
-        holePosition = hit.point + hit.normal * 0.01f;
-        holeRotation = Quaternion.LookRotation(hit.normal);
+        Vector3 holePosition = hit.point + hit.normal * 0.01f;
+        Quaternion holeRotation = Quaternion.LookRotation(hit.normal);
 
-        BulletDecal = Instantiate(BulletDecal, holePosition, holeRotation, hit.transform);
-        Destroy(gameObject);
+        Destroy(Instantiate(BulletDecal, holePosition, holeRotation, hit.transform), 15f);
+
+        ReleaseSelf();
+    }
+
+
+    //devuelve la bala al pool
+    void ReleaseSelf()
+    {
+        if (Pool != null) Pool.Release(this);
+        else Destroy(gameObject); 
     }
 }

@@ -5145,8 +5145,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6947317232930998725}
-  - component: {fileID: 7837339008442031138}
-  - component: {fileID: 8113625839577505537}
   - component: {fileID: 7661018759388145756}
   m_Layer: 0
   m_Name: BulletProjectile
@@ -5171,55 +5169,6 @@ Transform:
   - {fileID: 4347757222400519638}
   m_Father: {fileID: 6021660988465757406}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!54 &7837339008442031138
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2538248065045880314}
-  serializedVersion: 5
-  m_Mass: 0.1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
---- !u!114 &8113625839577505537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2538248065045880314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 978b40d140721cf48bf29673197ef87b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  disappearTime: 5
-  forceMin: {x: -1, y: -1, z: 5000}
-  forceMax: {x: 1, y: 1, z: 10000}
-  layers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  collisionForceMultiplier: 1
-  radius: 0.1
-  rb: {fileID: 0}
-  BulletDecal: {fileID: 802939741174777362, guid: 5711a24ec9f4fed488a8630eae21dde6, type: 3}
 --- !u!96 &7661018759388145756
 TrailRenderer:
   serializedVersion: 4
@@ -5339,6 +5288,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6021660988465757406}
+  - component: {fileID: 984418136627585002}
+  - component: {fileID: 1172257400476404957}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -5364,6 +5315,54 @@ Transform:
   - {fileID: 814424631300141576}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &984418136627585002
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810806582412894877}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &1172257400476404957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810806582412894877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 978b40d140721cf48bf29673197ef87b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  disappearTime: 2
+  forceMin: {x: -1, y: -1, z: 5000}
+  forceMax: {x: 1, y: 1, z: 10000}
+  layers:
+    serializedVersion: 2
+    m_Bits: 55
+  collisionForceMultiplier: 1
+  radius: 0.1
+  BulletDecal: {fileID: 802939741174777362, guid: 5711a24ec9f4fed488a8630eae21dde6, type: 3}
 --- !u!1 &5137965639936320822
 GameObject:
   m_ObjectHideFlags: 0
